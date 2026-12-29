@@ -13,5 +13,5 @@
 | --- | --- | --- |
 | Uploaded | done | this repository |
 | Explained | done | the README (Arabic and English) explains the streak rule and what lives where |
-| Practiced | done | built and tested; the streak rule is pinned by tests |
-| Mastered | **not claimed** | would need real use over weeks with the data exported and checked |
+| Practiced | **not recorded** | the rule is that this level needs Youssef to have solved an exercise himself; nothing stored here is evidence of that |
+| Mastered | **not recorded** | needs evidence beyond the level above, and the cell stays empty without it |
