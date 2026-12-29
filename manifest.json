@@ -1,0 +1,14 @@
+{
+  "name": "Pocket Log — practice tracker",
+  "short_name": "Pocket Log",
+  "description": "Offline-first log of the problems you solve: streak, hours, tags.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
