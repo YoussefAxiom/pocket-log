@@ -89,3 +89,9 @@ One real bug came out of writing these: `validateEntry` used to call `toISOStrin
 ## License
 
 MIT
+
+## Interview question
+
+**Why does the streak count today *or* yesterday, and what is the cost of that rule?**
+
+Because the day boundary is a timezone fact, not a user fact: a log written at 00:30 would otherwise show a broken streak for a day the user did log. Counting today or yesterday keeps the streak alive until the second day passes. The cost is the mirror image - a streak that is genuinely broken for one day still displays as alive until that day ends, so the number is generous by up to one day.
