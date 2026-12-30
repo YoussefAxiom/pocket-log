@@ -45,7 +45,9 @@ function render() {
     PLATFORMS.map((p) => `<option value="${p}">${p}</option>`).join("");
   platformFilter.value = keepPlatform || "all";
   tagFilter.innerHTML = '<option value="all">All tags</option>' +
-    tagCounts(entries).map(([tag, n]) => `<option value="${tag}">${tag} (${n})</option>`).join("");
+    tagCounts(entries)
+      .map(([tag, n]) => `<option value="${escapeHtml(tag)}">${escapeHtml(tag)} (${n})</option>`)
+      .join("");
   tagFilter.value = keepTag || "all";
 
   const visible = filterEntries(entries, {
@@ -58,12 +60,14 @@ function render() {
   empty.hidden = visible.length > 0;
   for (const entry of visible) {
     const li = document.createElement("li");
-    const tags = (entry.tags || []).map((tag) => `<span class="tag">${tag}</span>`).join("");
+    const tags = (entry.tags || [])
+      .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+      .join("");
     li.innerHTML = `
       <div>
         <div class="title">${escapeHtml(entry.title)}</div>
-        <div class="meta">${entry.platform} · ${entry.solvedAt} · ${entry.minutes} min${
-          entry.difficulty ? ` · ${entry.difficulty}` : ""
+        <div class="meta">${escapeHtml(entry.platform)} · ${escapeHtml(entry.solvedAt)} · ${escapeHtml(entry.minutes)} min${
+          entry.difficulty ? ` · ${escapeHtml(entry.difficulty)}` : ""
         }</div>
         <div class="meta">${tags}${entry.note ? escapeHtml(entry.note) : ""}</div>
       </div>
