@@ -1,3 +1,12 @@
 node_modules/
 .DS_Store
 *.log
+
+# local secrets and key files
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
